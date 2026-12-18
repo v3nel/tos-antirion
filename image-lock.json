@@ -1,0 +1,63 @@
+{
+  "app_id": "antirion",
+  "version": "0.1.1",
+  "license": "Apache-2.0",
+  "repository": "eliasbiondo/antirion",
+  "tag": "0.1.1",
+  "index_digest": "sha256:d4617950bd053770b93892f733932924f61d56a92acd67012dbeb0d36994db90",
+  "resolved_on": "2026-12-17",
+  "registry": "https://registry-1.docker.io/v2/eliasbiondo/antirion/manifests/0.1.1",
+  "user": "65532:65532",
+  "ui": true,
+  "host_ports": [
+    18081,
+    18080
+  ],
+  "support_url": "https://github.com/eliasbiondo/antirion/issues",
+  "help_url": "https://v3nel.github.io/tos-antirion/",
+  "platforms": {
+    "x86_64": {
+      "oci_architecture": "amd64",
+      "manifest_digest": "sha256:08d451d2b13fcb36918b17d0351185e43b46b11f1f68c85c332e8e1594904058"
+    },
+    "aarch64": {
+      "oci_architecture": "arm64",
+      "manifest_digest": "sha256:525aa5e84f6436f89c25d1caecfc16e908f6f934bcf6b3d9dcc1b1c53cb3d910"
+    }
+  },
+  "image_config": {
+    "User": "65532:65532",
+    "ExposedPorts": {
+      "8080/tcp": {},
+      "8081/tcp": {}
+    },
+    "Volumes": {
+      "/var/lib/antirion": {}
+    },
+    "Env": [
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt",
+      "ANTIRION_DATA_DIR=/var/lib/antirion/data",
+      "ANTIRION_HOST=0.0.0.0"
+    ],
+    "Entrypoint": [
+      "/antirion"
+    ],
+    "Cmd": [
+      "serve"
+    ],
+    "WorkingDir": "/var/lib/antirion",
+    "Healthcheck": {
+      "Test": [
+        "CMD",
+        "/antirion",
+        "healthcheck"
+      ],
+      "Interval": 10000000000,
+      "Timeout": 3000000000,
+      "StartPeriod": 5000000000,
+      "Retries": 3
+    }
+  },
+  "notes": "Each package pins the per-architecture manifest digest (tag@sha256). index_digest is the multi-arch list. No TZ is set."
+}

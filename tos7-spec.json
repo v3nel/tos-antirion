@@ -1,0 +1,119 @@
+{
+  "app_id": "antirion",
+  "name": "Antirion",
+  "image": "eliasbiondo/antirion",
+  "tag": "0.1.1",
+  "pkg_version": "0.1.1",
+  "license": "Apache-2.0",
+  "copyright": "Copyright (c) Elias Biondo.",
+  "official_url": "https://github.com/eliasbiondo/antirion",
+  "category": [
+    "Artificial_Intelligence",
+    "Development_Tools"
+  ],
+  "uid": 65532,
+  "gid": 65532,
+  "ui": {
+    "host_port": 18081,
+    "container_port": 8081,
+    "protocol": "http",
+    "path": "/ui/"
+  },
+  "extra_ports": [
+    {
+      "host": 18080,
+      "container": 8080,
+      "note": "data plane: OpenAI/Anthropic-compatible /v1 API for your apps"
+    }
+  ],
+  "volumes": [
+    {
+      "host_subpath": "data",
+      "container_path": "/var/lib/antirion",
+      "note": "embedded store (providers, models, keys, request log), generated bootstrap-token and encryption key"
+    }
+  ],
+  "env": {},
+  "healthcheck": "image",
+  "limits": {
+    "cpus": "1.0",
+    "memory": "512M"
+  },
+  "compose_notes": [
+    "Without a config file Antirion runs a standalone node with its embedded store in the data folder and generates",
+    "an admin bootstrap token (data/data/bootstrap-token) and an encryption key there on first start.",
+    "ANTIRION_PUBLIC_ORIGIN is left unset so console writes are accepted from the address the browser used (http://<NAS-IP>:18081)."
+  ],
+  "summary": {
+    "en-us": "Antirion is a fast open-source AI gateway: one Rust binary with a built-in admin console that sits between your apps and model providers (OpenAI, Anthropic and compatible APIs). Manage providers, models, API keys, budgets and routing, and see every request with tokens, latency and cost.",
+    "fr-fr": "Antirion est une passerelle IA open source rapide : un seul binaire Rust avec console d'administration intégrée, placé entre vos applications et les fournisseurs de modèles (OpenAI, Anthropic et API compatibles). Gérez fournisseurs, modèles, clés d'API, budgets et routage, et suivez chaque requête avec tokens, latence et coût.",
+    "zh-cn": "Antirion 是高速开源 AI 网关：单个 Rust 二进制文件，内置管理控制台，位于你的应用与模型服务（OpenAI、Anthropic 及兼容 API）之间。管理服务商、模型、API 密钥、预算和路由，并查看每个请求的令牌数、延迟和费用。",
+    "zh-hk": "Antirion 是高速開源 AI 閘道：單一 Rust 二進位檔案，內建管理主控台，位於你的應用程式與模型服務（OpenAI、Anthropic 及相容 API）之間。管理服務商、模型、API 金鑰、預算和路由，並查看每個請求的權杖數、延遲和費用。"
+  },
+  "important": {
+    "en-us": "Sign in to the console with the admin token written on first start to data/data/bootstrap-token in the app data folder (also printed once in the container log). Apps call the data plane at http://<NAS-IP>:18080/v1 with keys created in the console."
+  },
+  "features_en": [
+    "OpenAI- and Anthropic-compatible gateway (/v1 API) in front of your model providers",
+    "Built-in admin console: providers, models, API keys, projects, budgets, routing and fallbacks",
+    "Request log with tokens, latency and cost; playground",
+    "Embedded store: no database to install; secrets sealed with a generated encryption key"
+  ],
+  "usage_en": [
+    "Read the admin token in <code>data/data/bootstrap-token</code> in the app data folder (DockerAppData/antirion) with the TOS file manager.",
+    "Open the console at <code>http://&lt;NAS-IP&gt;:18081/ui/</code> and paste it into <strong>Admin token</strong>. From there you can invite users with their own accounts.",
+    "<strong>Providers → Add provider</strong>: choose OpenAI or Anthropic and paste its API key, then <strong>Models → Add model</strong> and <strong>API keys → Create key</strong>.",
+    "Point your apps or SDKs at the data plane <code>http://&lt;NAS-IP&gt;:18080/v1</code> (OpenAI SDKs) or <code>http://&lt;NAS-IP&gt;:18080</code> (Anthropic SDKs) with that key. The console shows localhost in its examples: replace it with your NAS address.",
+    "Email (invitations, password resets) is not configured by default; sign-in with the admin token always works."
+  ],
+  "privacy": {
+    "stored": [
+      "Provider API keys (encrypted with the generated key), models, gateway API keys (hashed), users, budgets and the request log (metadata such as model, key, tokens, latency, cost, and request details shown in the console)."
+    ],
+    "network": [
+      "Antirion forwards the requests your apps send to the model providers you configure (for example OpenAI or Anthropic); those providers receive the prompts and return completions under their own privacy policies.",
+      "When you test a provider, it asks the provider for its model list.",
+      "It periodically downloads the public model catalog and prices from models.dev (https://models.dev/api.json); no data about you or your requests is sent.",
+      "Nothing is sent to the package author or to any analytics service."
+    ],
+    "security": [
+      "Admin access needs the generated bootstrap token or a user account; provider secrets are sealed with a generated 256-bit encryption key stored in the data folder.",
+      "The image is distroless (no shell) and runs as UID 65532."
+    ]
+  },
+  "smoke": {
+    "path": "/ui/",
+    "status": [
+      200
+    ],
+    "timeout_s": 150,
+    "checks": [
+      {
+        "path": "/admin/v1/providers",
+        "status": [
+          401
+        ]
+      },
+      {
+        "path": "/admin/v1/providers",
+        "status": [
+          200
+        ],
+        "bearer_file": "data/data/bootstrap-token"
+      }
+    ],
+    "after_checks": [
+      {
+        "path": "/admin/v1/providers",
+        "status": [
+          200
+        ],
+        "bearer_file": "data/data/bootstrap-token"
+      }
+    ]
+  },
+  "publisher": "Venel",
+  "github_owner": "v3nel",
+  "support_url": "https://github.com/eliasbiondo/antirion/issues",
+  "upstream_version": "0.1.1"
+}

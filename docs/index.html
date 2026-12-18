@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antirion for TerraMaster TOS 7 — help and privacy policy</title>
+<style>
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.55;color:#1f2937;background:#fff}
+h1{font-size:1.8em;margin-bottom:.2em}h2{margin-top:1.8em;border-bottom:1px solid #e5e7eb;padding-bottom:.2em}
+code,pre{background:#f3f4f6;border-radius:4px;padding:2px 5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+nav a{margin-right:14px}.muted{color:#6b7280;font-size:.9em}
+</style>
+</head>
+<body>
+<h1>Antirion for TerraMaster TOS 7</h1>
+<p class="muted">Package 0.1.1 (upstream 0.1.1) · publisher Venel · license of the application: Apache-2.0</p>
+<nav><a href="#usage">How to use</a><a href="#details">Technical details</a><a href="#privacy">Privacy policy</a><a href="#support">Support</a></nav>
+<p>Antirion is a fast open-source AI gateway: one Rust binary with a built-in admin console that sits between your apps and model providers (OpenAI, Anthropic and compatible APIs). Manage providers, models, API keys, budgets and routing, and see every request with tokens, latency and cost.</p>
+<h2>Features</h2>
+<ul>
+<li>OpenAI- and Anthropic-compatible gateway (/v1 API) in front of your model providers</li>
+<li>Built-in admin console: providers, models, API keys, projects, budgets, routing and fallbacks</li>
+<li>Request log with tokens, latency and cost; playground</li>
+<li>Embedded store: no database to install; secrets sealed with a generated encryption key</li>
+</ul>
+<h2 id="usage">How to use</h2>
+<ol>
+<li>Install DockerEngine from the TOS App Center if it is not installed yet, then install Antirion.</li>
+<li>Open the app from the TOS desktop or go to <code>http://&lt;NAS-IP&gt;:18081/ui/</code>.</li>
+<li>Read the admin token in <code>data/data/bootstrap-token</code> in the app data folder (DockerAppData/antirion) with the TOS file manager.</li>
+<li>Open the console at <code>http://&lt;NAS-IP&gt;:18081/ui/</code> and paste it into <strong>Admin token</strong>. From there you can invite users with their own accounts.</li>
+<li><strong>Providers → Add provider</strong>: choose OpenAI or Anthropic and paste its API key, then <strong>Models → Add model</strong> and <strong>API keys → Create key</strong>.</li>
+<li>Point your apps or SDKs at the data plane <code>http://&lt;NAS-IP&gt;:18080/v1</code> (OpenAI SDKs) or <code>http://&lt;NAS-IP&gt;:18080</code> (Anthropic SDKs) with that key. The console shows localhost in its examples: replace it with your NAS address.</li>
+<li>Email (invitations, password resets) is not configured by default; sign-in with the admin token always works.</li>
+</ol>
+<h2 id="details">Technical details</h2>
+<ul>
+<li>Docker image: <code>eliasbiondo/antirion:0.1.1</code> from Docker Hub, pinned by digest for x86_64 and aarch64.</li>
+<li>Runs as non-root UID:GID <code>65532:65532</code>; no privileged mode, no host network.</li>
+<li>Ports (NAS → container):<ul>
+<li>18081 → 8081 (web interface, http)</li>
+<li>18080 → 8080 (data plane: OpenAI/Anthropic-compatible /v1 API for your apps)</li>
+</ul></li>
+<li>Data folders (NAS → container):<ul>
+<li>DockerAppData/antirion/data → /var/lib/antirion</li>
+</ul></li>
+<li>No timezone is forced: the app uses the NAS timezone.</li>
+</ul>
+<h2 id="privacy">Privacy policy</h2>
+<p class="muted">Last updated: 2026-12-17. The same text is kept in <a href="https://github.com/v3nel/tos-antirion/blob/main/PRIVACY.md">PRIVACY.md</a>.</p>
+<h3>1. Who is responsible</h3>
+<p>The app is self-hosted on your NAS. You are the only controller of its data. The package author (Venel) runs no server for it and receives no data: no telemetry, analytics or crash reports are added.</p>
+<h3>2. What is stored, and where</h3>
+<ul>
+<li>Provider API keys (encrypted with the generated key), models, gateway API keys (hashed), users, budgets and the request log (metadata such as model, key, tokens, latency, cost, and request details shown in the console).</li>
+<li>DockerAppData/antirion/data (mounted at /var/lib/antirion): embedded store (providers, models, keys, request log), generated bootstrap-token and encryption key</li>
+</ul>
+<h3>3. Retention period</h3>
+<p>Data is kept on your NAS until you delete it in the application or remove the application data folder. Container logs are rotated automatically (3 files of 10 MB). Uninstalling keeps the data folder unless you choose to delete the application data; then it is removed.</p>
+<h3>4. Your rights</h3>
+<p>You can access, export, correct and delete the data directly: with the TOS file manager (folder DockerAppData/antirion), inside the application, or by uninstalling with "delete data". If other people use your instance, you answer their requests (GDPR articles 15 to 21 where they apply).</p>
+<h3>5. Security measures</h3>
+<ul>
+<li>The containers run as a non-root user (UID:GID 65532:65532), with all Linux capabilities dropped and no-new-privileges set.</li>
+<li>No privileged mode, no host network, no Docker socket and no reserved TOS system port are used.</li>
+<li>The image is pulled from Docker Hub and pinned by digest (eliasbiondo/antirion:0.1.1).</li>
+<li>Admin access needs the generated bootstrap token or a user account; provider secrets are sealed with a generated 256-bit encryption key stored in the data folder.</li>
+<li>The image is distroless (no shell) and runs as UID 65532.</li>
+<li>Keep the NAS and the app updated, use strong passwords, and do not expose the port to the Internet without an HTTPS reverse proxy.</li>
+</ul>
+<h3>6. Sharing with third parties</h3>
+<p>The package shares nothing. Network connections made by the application:</p>
+<ul>
+<li>Antirion forwards the requests your apps send to the model providers you configure (for example OpenAI or Anthropic); those providers receive the prompts and return completions under their own privacy policies.</li>
+<li>When you test a provider, it asks the provider for its model list.</li>
+<li>It periodically downloads the public model catalog and prices from models.dev (https://models.dev/api.json); no data about you or your requests is sent.</li>
+<li>Nothing is sent to the package author or to any analytics service.</li>
+</ul>
+<h3>7. Deletion channel and contact</h3>
+<ul>
+<li>Delete all data: App Center → Antirion → Uninstall → delete application data, or delete DockerAppData/antirion.</li>
+<li>Package or policy questions: <a href="https://github.com/v3nel/tos-antirion/issues">https://github.com/v3nel/tos-antirion/issues</a> (do not post personal data).</li>
+</ul>
+<h2 id="support">Support</h2>
+<ul>
+<li>Package: <a href="https://github.com/v3nel/tos-antirion">https://github.com/v3nel/tos-antirion</a></li>
+<li>Application (upstream): <a href="https://github.com/eliasbiondo/antirion">https://github.com/eliasbiondo/antirion</a> · issues: <a href="https://github.com/eliasbiondo/antirion/issues">https://github.com/eliasbiondo/antirion/issues</a></li>
+</ul>
+</body>
+</html>

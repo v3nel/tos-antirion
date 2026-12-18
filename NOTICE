@@ -1,0 +1,9 @@
+This repository packages Antirion for TerraMaster TOS 7.
+
+Antirion: https://github.com/eliasbiondo/antirion
+License of Antirion: Apache-2.0. Copyright (c) Elias Biondo.
+The package does not modify or redistribute the application: it references the
+upstream Docker Hub image eliasbiondo/antirion:0.1.1, pinned by digest.
+
+The packaging files in this repository (compose files, metadata, scripts,
+documentation) are MIT-licensed, see LICENSE.
