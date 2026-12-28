@@ -3,7 +3,7 @@
   "name": "Antirion",
   "image": "eliasbiondo/antirion",
   "tag": "0.1.1",
-  "pkg_version": "0.1.1",
+  "pkg_version": "0.1.2",
   "license": "Apache-2.0",
   "copyright": "Copyright (c) Elias Biondo.",
   "official_url": "https://github.com/eliasbiondo/antirion",

@@ -28,7 +28,7 @@ TOS 7 App Center package (Docker, x86_64 and aarch64) of [Antirion](https://gith
 | Item | Value |
 |---|---|
 | App ID | antirion |
-| Package version | 0.1.1 |
+| Package version | 0.1.2 |
 | Image | eliasbiondo/antirion:0.1.1 (Docker Hub) |
 | Multi-arch index digest | sha256:d4617950bd053770b93892f733932924f61d56a92acd67012dbeb0d36994db90 |
 | x86_64 digest | sha256:08d451d2b13fcb36918b17d0351185e43b46b11f1f68c85c332e8e1594904058 |
@@ -51,8 +51,8 @@ Data folders:
 Archives (dist/):
 
 ~~~
-640687880129888985b795d5e67083eec5b1ea97010f269e84a829eec4f7fb66  antirion_x86_64.tar.gz
-08c1d96fc8d98496f562101ac0291e00865e59b1af00301cd83f3bd0230f6f3a  antirion_aarch64.tar.gz
+dc6ace56bed5dc9a64a936192a94b637b3429b30d4cf640034777cab425b9576  antirion_x86_64.tar.gz
+353e4be8f9edc61e895eff2a4cf65260980aefa88911e259391774aa7cc61a4b  antirion_aarch64.tar.gz
 ~~~
 
 ## Build and test
